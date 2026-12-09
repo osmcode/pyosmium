@@ -2,7 +2,7 @@
 #
 # This file is part of pyosmium. (https://osmcode.org/pyosmium/)
 #
-# Copyright (C) 2025 Sarah Hoffmann <lonvia@denofr.de> and others.
+# Copyright (C) 2026 Sarah Hoffmann <lonvia@denofr.de> and others.
 # For a full list of authors see the git log.
 """
 Update an OSM file with changes from a OSM replication server.
@@ -21,7 +21,9 @@ subsequent calls to pyosmium-up-to-date will continue the updates from the same
 server exactly where they have left of.
 
 This program can update normal OSM data files as well as OSM history files.
-It detects automatically on what type of file it is called.
+It detects automatically on what type of file it is called. The input file
+must be sorted bt type, ID and version. This is usually the case for planet
+files and extracts.
 
 The program returns 0, if updates have been successfully applied up to
 the newest data or no new data was available. It returns 1, if some updates
