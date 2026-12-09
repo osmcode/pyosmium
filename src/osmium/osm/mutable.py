@@ -2,9 +2,9 @@
 #
 # This file is part of pyosmium. (https://osmcode.org/pyosmium/)
 #
-# Copyright (C) 2025 Sarah Hoffmann <lonvia@denofr.de> and others.
+# Copyright (C) 2026 Sarah Hoffmann <lonvia@denofr.de> and others.
 # For a full list of authors see the git log.
-from typing import Optional, Union, Any, Mapping, Sequence, Tuple, TYPE_CHECKING
+from typing import Optional, Union, Any, Mapping, Sequence, TYPE_CHECKING
 from datetime import datetime
 
 
@@ -13,11 +13,11 @@ if TYPE_CHECKING:
 
     OSMObjectLike = Union['OSMObject', osmium.osm.OSMObject[Any]]
 
-    TagSequence = Union[osmium.osm.TagList, Mapping[str, str], Sequence[Tuple[str, str]]]
-    LocationLike = Union[osmium.osm.Location, Tuple[float, float]]
+    TagSequence = Union[osmium.osm.TagList, Mapping[str, str], Sequence[tuple[str, str]]]
+    LocationLike = Union[osmium.osm.Location, tuple[float, float]]
     NodeSequence = Union[osmium.osm.NodeRefList, Sequence[Union[osmium.osm.NodeRef, int]]]
     MemberSequence = Union[osmium.osm.RelationMemberList,
-                           Sequence[Union[osmium.osm.RelationMember, Tuple[str, int, str]]]]
+                           Sequence[Union[osmium.osm.RelationMember, tuple[str, int, str]]]]
 
 
 class OSMObject:

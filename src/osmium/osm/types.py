@@ -2,10 +2,10 @@
 #
 # This file is part of pyosmium. (https://osmcode.org/pyosmium/)
 #
-# Copyright (C) 2025 Sarah Hoffmann <lonvia@denofr.de> and others.
+# Copyright (C) 2026 Sarah Hoffmann <lonvia@denofr.de> and others.
 # For a full list of authors see the git log.
 from typing import Any, NamedTuple, Callable, Optional, Iterator, \
-                   Iterable, TYPE_CHECKING, TypeVar, Generic, Tuple, Union
+                   Iterable, TYPE_CHECKING, TypeVar, Generic, Union
 import datetime as dt
 
 import osmium.osm.mutable
@@ -637,7 +637,7 @@ class Area(OSMObject['cosm.COSMArea']):
         """
         return self._pyosmium_data.is_multipolygon()
 
-    def num_rings(self) -> Tuple[int, int]:
+    def num_rings(self) -> tuple[int, int]:
         """ Return a tuple with the number of outer rings and inner rings.
 
             This function goes through all rings to count them.

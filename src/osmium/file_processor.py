@@ -2,9 +2,9 @@
 #
 # This file is part of pyosmium. (https://osmcode.org/pyosmium/)
 #
-# Copyright (C) 2025 Sarah Hoffmann <lonvia@denofr.de> and others.
+# Copyright (C) 2026 Sarah Hoffmann <lonvia@denofr.de> and others.
 # For a full list of authors see the git log.
-from typing import Iterable, Iterator, Tuple, Union, Optional, List
+from typing import Iterable, Iterator, Union, Optional
 import os
 
 import osmium
@@ -43,8 +43,8 @@ class FileProcessor:
         self._entities = entities
         self._node_store: Optional[LocationTable] = None
         self._area_handler: Optional[osmium.area.AreaManager] = None
-        self._filters: List['osmium._osmium.HandlerLike'] = []
-        self._area_filters: List['osmium._osmium.HandlerLike'] = []
+        self._filters: list['osmium._osmium.HandlerLike'] = []
+        self._area_filters: list['osmium._osmium.HandlerLike'] = []
         self._filtered_handler: Optional['osmium._osmium.HandlerLike'] = None
         self._thread_pool = thread_pool or ThreadPool()
 
@@ -154,7 +154,7 @@ class FileProcessor:
             pass of reading may take a while for large files, so that the
             iterator might block before the first object is returned.
         """
-        handlers: List['osmium._osmium.HandlerLike'] = []
+        handlers: list['osmium._osmium.HandlerLike'] = []
 
         if self._node_store is not None:
             lh = osmium.NodeLocationsForWays(self._node_store)
@@ -190,7 +190,7 @@ class FileProcessor:
             yield from buffer_it
 
 
-def zip_processors(*procs: FileProcessor) -> Iterable[List[Optional[OSMEntity]]]:
+def zip_processors(*procs: FileProcessor) -> Iterable[list[Optional[OSMEntity]]]:
     """ Return the data from the FileProcessors in parallel such
         that objects with the same ID are returned at the same time.
 
@@ -204,16 +204,16 @@ def zip_processors(*procs: FileProcessor) -> Iterable[List[Optional[OSMEntity]]]
         def __init__(self, fp: FileProcessor) -> None:
             self.iter = iter(fp)
             self.current: Optional[OSMEntity] = None
-            self.comp: Optional[Tuple[int, int]] = None
+            self.comp: Optional[tuple[int, int]] = None
 
-        def val(self, nextid: Tuple[int, int]) -> Optional[OSMEntity]:
+        def val(self, nextid: tuple[int, int]) -> Optional[OSMEntity]:
             """ Return current object if it corresponds to the given object ID.
             """
             if self.comp == nextid:
                 return self.current
             return None
 
-        def next(self, nextid: Optional[Tuple[int, int]]) -> Tuple[int, int]:
+        def next(self, nextid: Optional[tuple[int, int]]) -> tuple[int, int]:
             """ Get the next object ID, if and only if nextid points to the
                 previously returned object ID. Otherwise return the previous
                 ID again.
