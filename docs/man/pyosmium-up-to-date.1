@@ -1,4 +1,4 @@
-.TH PYOSMIUM\-UP\-TO\-DATE "1" "2026\-10\-18" "pyosmium 4.3.2" "Generated Python Manual"
+.TH PYOSMIUM\-UP\-TO\-DATE "1" "2026\-12\-10" "pyosmium 4.4.0" "Generated Python Manual"
 .SH NAME
 pyosmium\-up\-to\-date
 .SH SYNOPSIS
@@ -21,7 +21,9 @@ subsequent calls to pyosmium\-up\-to\-date will continue the updates from the sa
 server exactly where they have left of.
 
 This program can update normal OSM data files as well as OSM history files.
-It detects automatically on what type of file it is called.
+It detects automatically on what type of file it is called. The input file
+must be sorted bt type, ID and version. This is usually the case for planet
+files and extracts.
 
 The program returns 0, if updates have been successfully applied up to
 the newest data or no new data was available. It returns 1, if some updates
@@ -95,6 +97,10 @@ Netscape\-style cookie jar file to read cookies from and where received cookies 
 .TP
 \fB\-\-socket\-timeout\fR \fI\,SOCKET_TIMEOUT\/\fR
 Set timeout for file downloads.
+
+.TP
+\fB\-\-user\-agent\fR \fI\,USER_AGENT\/\fR
+Append given user\-agent to default user\-agent
 
 .TP
 \fB\-\-version\fR

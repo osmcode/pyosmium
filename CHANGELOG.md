@@ -4,6 +4,24 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.4.0] - 2026-12-10
+
+### Added
+
+- InvertFilter, which reverses the output of a handler chain
+- new option for tools to set custom user agent (thanks @jocelynj)
+
+### Fixed
+
+- improve reference counting for hander chains
+  (fixes a dropped reference in the area manager's second stage handler)
+
+### Changed
+
+- drop support for Python 3.8
+- pyosmium-up-to-date now sets the sorting flag in output PBF files
+
+
 ## [4.3.2] - 2026-10-18
 
 ### Added
