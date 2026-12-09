@@ -254,8 +254,9 @@ class ReplicationServer:
                             end_id: Optional[int] = None) -> Optional[Tuple[int, int]]:
         """ Download diffs starting with sequence id `start_id`, merge them
             with the data from the OSM file named `infile` and write the result
-            into a file with the name `outfile`. The output file must not yet
-            exist.
+            into a file with the name `outfile`. The data in the input file
+            must be sorted by type, ID and version. The output file must not
+            yet exist.
 
             `end_id` optionally gives the highest sequence id to download.
             `max_size` allows to restrict the amount of diffs that are
@@ -273,7 +274,8 @@ class ReplicationServer:
             only for the PBF format.
 
             `extra_headers` is a dict with additional header fields to be set.
-            Most notably, the 'generator' can be set this way.
+            Most notably, the 'generator' can be set this way. The function
+            will always set the 'sorted' header to "Type_then_ID".
 
             `outformat` sets the format of the output file. If None, the format
             is determined from the file name.
@@ -293,6 +295,7 @@ class ReplicationServer:
 
         h = oio.Header()
         h.has_multiple_object_versions = has_history
+        h.set("sorting", "Type_then_ID")
         if set_replication_header:
             h.set("osmosis_replication_base_url", self.baseurl)
             h.set("osmosis_replication_sequence_number", str(diffs.id))
