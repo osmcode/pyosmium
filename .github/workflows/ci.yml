@@ -21,18 +21,7 @@ jobs:
               run: flake8 src examples test
 
             - name: Typecheck package
-              run: mypy src
-
-            - name: Set up Python 3.8
-              uses: actions/setup-python@v7
-              with:
-                  python-version: 3.8
-
-            - name: Build package 3.8
-              run: |
-                pip install build wheel
-                python -m build
-              shell: bash
+              run: mypy src --python-version 3.10 --strict
 
             - name: Set up Python 3.9
               uses: actions/setup-python@v7
@@ -104,7 +93,6 @@ jobs:
               uses: actions/setup-python@v7
               with:
                   python-version: "3.15"
-                  allow-prereleases: true
 
             - name: Build package 3.15
               run: |
@@ -169,7 +157,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                python-version: [3.8, 3.9, "3.10", "3.11", "3.12", "3.13"]
+                python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
 
         steps:
             - uses: actions/checkout@v7
@@ -219,7 +207,6 @@ jobs:
               uses: actions/setup-python@v7
               with:
                   python-version: 3.${{ matrix.python-version }}
-                  allow-prereleases: true
 
             - uses: actions/download-artifact@v8
               with:
@@ -289,31 +276,31 @@ jobs:
                 compiler: [gcc-old, clang-old, gcc, clang, macos-intel, macos-arm]
                 include:
                     - compiler: gcc-old
-                      cc: gcc-10
-                      cxx: g++-10
-                      platform: ubuntu-22.04
-                      python: 3.8
+                      cc: gcc-12
+                      cxx: g++-12
+                      platform: ubuntu-24.04
+                      python: 3.9
                       deps: release
                       flavour: linux
                     - compiler: clang-old
-                      cc: clang-13
-                      cxx: clang++-13
-                      platform: ubuntu-22.04
-                      python: 3.8
+                      cc: clang-16
+                      cxx: clang++-16
+                      platform: ubuntu-24.04
+                      python: 3.9
                       deps: release
                       flavour: linux
                     - compiler: gcc
-                      cc: gcc-14
-                      cxx: g++-14
-                      platform: ubuntu-24.04
-                      python: "3.14"
+                      cc: gcc-15
+                      cxx: g++-15
+                      platform: ubuntu-26.04
+                      python: "3.15"
                       deps: develop
                       flavour: linux
                     - compiler: clang
-                      cc: clang-18
-                      cxx: clang++-18
-                      platform: ubuntu-24.04
-                      python: "3.14"
+                      cc: clang-22
+                      cxx: clang++-22
+                      platform: ubuntu-26.04
+                      python: "3.15"
                       deps: develop
                       flavour: linux
                     - compiler: macos-intel
@@ -339,24 +326,24 @@ jobs:
                   # Workaround for github/brew problem. Python is already install
                   # on the Github action runner and then homebrew comes along...
                   # See also: https://github.com/Homebrew/homebrew-core/issues/173191
-                  rm -f /usr/local/bin/2to3* /usr/local/bin/idle3* /usr/local/bin/pydoc3* /usr/local/bin/python3*
+                  rm -f /usr/local/bin/2to3* /usr/local/bin/idle3* /usr/local/bin/pydoc3* /usr/local/bin/python3* /usr/local/bin/pip3*
               if: ${{ matrix.flavour == 'macos' }}
+
+            - uses: actions/setup-python@v7
+              with:
+                  python-version: "${{ matrix.python }}"
 
             - name: Install packages
               run: |
                 sudo apt-get update -y -qq
-                sudo apt-get install -y -qq libexpat1-dev zlib1g-dev libbz2-dev libproj-dev libgeos-dev liblz4-dev virtualenv
+                sudo apt-get install -y -qq libexpat1-dev zlib1g-dev libbz2-dev libproj-dev libgeos-dev liblz4-dev
+                pip install virtualenv
               if: ${{ matrix.flavour == 'linux' }}
 
             - name: Install packages
               run: brew install geos virtualenv
               shell: bash
               if: ${{ matrix.flavour == 'macos' }}
-
-            - uses: actions/setup-python@v7
-              with:
-                  python-version: "${{ matrix.python }}"
-                  allow-prereleases: true
 
             - name: Setup virtualenv
               run: |
@@ -425,19 +412,6 @@ jobs:
             - name: Install packages
               run: vcpkg install bzip2 expat zlib lz4
               shell: bash
-
-            - name: Set up Python 3.8
-              uses: actions/setup-python@v7
-              with:
-                  python-version: 3.8
-
-            - name: Build package 3.8
-              run: |
-                pip install build wheel
-                python -m build -C build-dir="$GITHUB_WORKSPACE/build/{state}-{wheel_tag}"
-              shell: bash
-              env:
-                  CMAKE_TOOLCHAIN_FILE: C:/vcpkg/scripts/buildsystems/vcpkg.cmake
 
             - name: Set up Python 3.9
               uses: actions/setup-python@v7
@@ -521,7 +495,6 @@ jobs:
               uses: actions/setup-python@v7
               with:
                   python-version: "3.15"
-                  allow-prereleases: true
 
             - name: Build package 3.15
               run: |
@@ -566,12 +539,12 @@ jobs:
                 vcpkg install bzip2 expat zlib lz4
               shell: bash
 
-            - name: Set up Python 3.13t
+            - name: Set up Python 3.14t
               uses: actions/setup-python@v7
               with:
-                  python-version: "3.13t"
+                  python-version: "3.14t"
 
-            - name: Build package 3.13t
+            - name: Build package 3.14t
               run: |
                 pip install build wheel
                 python -m build -C build-dir="$GITHUB_WORKSPACE/build/{state}-{wheel_tag}"
@@ -579,11 +552,10 @@ jobs:
               env:
                   CMAKE_TOOLCHAIN_FILE: C:/vcpkg/scripts/buildsystems/vcpkg.cmake
 
-            - name: Set up Python 3.14t
+            - name: Set up Python 3.15t
               uses: actions/setup-python@v7
               with:
-                  python-version: "3.14t"
-                  allow-prereleases: true
+                  python-version: "3.15t"
 
             - name: Build package 3.14t
               run: |
@@ -612,7 +584,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+                python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
         env:
             PYTEST_ADDOPTS: ${{ matrix.test-args }}
@@ -670,7 +642,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                python-version: ["3.13t", "3.14t"]
+                python-version: ["3.14t", "3.15t"]
 
         env:
             PYTEST_ADDOPTS: ${{ matrix.test-args }}

@@ -2,7 +2,7 @@
 #
 # This file is part of pyosmium. (https://osmcode.org/pyosmium/)
 #
-# Copyright (C) 2025 Sarah Hoffmann <lonvia@denofr.de> and others.
+# Copyright (C) 2026 Sarah Hoffmann <lonvia@denofr.de> and others.
 # For a full list of authors see the git log.
 """
 Fetch diffs from an OSM planet server.
@@ -29,7 +29,6 @@ pyosmium-get-changes does not fetch the cookie from these services for you.
 However, it can read cookies from a Netscape-style cookie jar file, send these
 cookies to the server and will save received cookies to the jar file.
 """
-from typing import List
 import sys
 import logging
 from textwrap import dedent as msgfmt
@@ -115,7 +114,7 @@ def get_arg_parser(from_main: bool = False) -> ArgumentParser:
     return parser
 
 
-def pyosmium_get_changes(args: List[str]) -> int:
+def pyosmium_get_changes(args: list[str]) -> int:
     logging.basicConfig(stream=sys.stderr,
                         format='%(asctime)s %(levelname)s: %(message)s',
                         datefmt='%Y-%m-%d %H:%M:%S')

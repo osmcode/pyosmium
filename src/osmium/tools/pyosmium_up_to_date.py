@@ -37,7 +37,7 @@ pyosmium-up-to-date does not fetch the cookie from these services for you.
 However, it can read cookies from a Netscape-style cookie jar file, send these
 cookies to the server and will save received cookies to the jar file.
 """
-from typing import Any, List
+from typing import Any
 import sys
 import traceback
 import logging
@@ -253,7 +253,7 @@ def get_arg_parser(from_main: bool = False) -> ArgumentParser:
     return parser
 
 
-def pyosmium_up_to_date(args: List[str]) -> int:
+def pyosmium_up_to_date(args: list[str]) -> int:
     options = get_arg_parser(from_main=True).parse_args(args)
     log.setLevel(max(3 - options.loglevel, 0) * 10)
 

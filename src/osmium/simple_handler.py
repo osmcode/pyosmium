@@ -2,9 +2,9 @@
 #
 # This file is part of pyosmium. (https://osmcode.org/pyosmium/)
 #
-# Copyright (C) 2025 Sarah Hoffmann <lonvia@denofr.de> and others.
+# Copyright (C) 2026 Sarah Hoffmann <lonvia@denofr.de> and others.
 # For a full list of authors see the git log.
-from typing import Union, List, TYPE_CHECKING
+from typing import Union, TYPE_CHECKING
 
 if TYPE_CHECKING:
     import os
@@ -49,7 +49,7 @@ class SimpleHandler:
 
     def apply_file(self, filename: Union[str, 'os.PathLike[str]', File],
                    locations: bool = False, idx: str = 'flex_mem',
-                   filters: List['HandlerLike'] = []) -> None:
+                   filters: list['HandlerLike'] = []) -> None:
         """ Apply the handler to the given file. If locations is true, then
             a location handler will be applied before, which saves the node
             positions. In that case, the type of this position index can be
@@ -62,7 +62,7 @@ class SimpleHandler:
 
     def apply_buffer(self, buffer: 'Buffer', format: str,
                      locations: bool = False, idx: str = 'flex_mem',
-                     filters: List['HandlerLike'] = []) -> None:
+                     filters: list['HandlerLike'] = []) -> None:
         """Apply the handler to a string buffer. The buffer must be a
            byte string.
 
@@ -72,7 +72,7 @@ class SimpleHandler:
 
     def _apply_object(self, obj: Union[str, 'os.PathLike[str]', File, FileBuffer],
                       locations: bool, idx: str,
-                      filters: List['HandlerLike']) -> None:
+                      filters: list['HandlerLike']) -> None:
         thread_pool = ThreadPool()
         entities = self.enabled_for()
         if entities & osm_entity_bits.AREA:
