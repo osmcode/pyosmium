@@ -420,18 +420,19 @@ def test_apply_reader_with_location(httpserver):
     assert h.counts == [1, 1, 0, 0]
 
 
-def test_apply_diffs_permanent_error(httpserver, caplog):
+@pytest.mark.parametrize('status', [403, 404, 410])
+def test_apply_diffs_permanent_error(httpserver, caplog, status):
     httpserver.expect_ordered_request('/state.txt').respond_with_data("""\
         sequenceNumber=100
         timestamp=2017-08-26T11\\:04\\:02Z
     """)
     httpserver.expect_ordered_request('/000/000/100.opl')\
-              .respond_with_data('not a file', status=404)
+              .respond_with_data('not a file', status=status)
 
     with caplog.at_level(logging.ERROR):
         with rserv.ReplicationServer(httpserver.url_for(''), "opl") as svr:
             h = CountingHandler()
-            with pytest.raises(requests.HTTPError, match='404'):
+            with pytest.raises(requests.HTTPError, match=str(status)):
                 svr.apply_diffs(h, 100, 10000)
 
     assert 'Permanent server error' in caplog.text

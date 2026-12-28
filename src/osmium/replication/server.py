@@ -176,7 +176,7 @@ class ReplicationServer:
             except requests.RequestException as ex:
                 if start_id == current_id \
                         and ex.response is not None \
-                        and (ex.response.status_code % 100 == 4):
+                        and (ex.response.status_code // 100 == 4):
                     # If server directly responds with a client error,
                     # reraise the exception to signal a potentially permanent
                     # error.
