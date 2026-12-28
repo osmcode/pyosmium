@@ -32,7 +32,7 @@ cookies to the server and will save received cookies to the jar file.
 import sys
 import logging
 from textwrap import dedent as msgfmt
-from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from argparse import ArgumentParser, RawDescriptionHelpFormatter, ArgumentTypeError
 import http.cookiejar
 
 from ..replication import server as rserv
@@ -128,8 +128,12 @@ def pyosmium_get_changes(args: list[str]) -> int:
         return 1
 
     if options.start_file is not None:
-        options.start = ReplicationStart.from_osm_file(options.start_file,
-                                                       options.ignore_headers)
+        try:
+            options.start = ReplicationStart.from_osm_file(options.start_file,
+                                                           options.ignore_headers)
+        except ArgumentTypeError as e:
+            log.error(str(e))
+            return 1
     if options.start is None:
         if options.seq_file is None:
             log.error(msgfmt("""
@@ -140,7 +144,12 @@ def pyosmium_get_changes(args: list[str]) -> int:
 
         with open(options.seq_file, 'r') as f:
             seq = f.readline()
+
+        try:
             options.start = ReplicationStart.from_id(seq)
+        except ArgumentTypeError as e:
+            log.error(str(e))
+            return 1
 
     if options.server_url is not None and options.start.source is not None:
         if options.server_url != options.start.source:

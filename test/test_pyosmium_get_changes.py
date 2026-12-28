@@ -93,6 +93,19 @@ def test_init_from_seq_file(runner, tmp_path, replication_server):
     assert fname.read_text() == '140'
 
 
+def test_init_from_bad_seq_file(runner, tmp_path, caplog):
+    fname = tmp_path / f"{uuid.uuid4()}.seq"
+    fname.write_text('foo')
+
+    assert 1 == runner('-f', fname)
+    assert "Sequence id 'foo' is not a number" in caplog.text
+
+
+def test_init_from_broken_osm_file(runner, test_data, caplog):
+    assert 1 == runner('-O', test_data("not an OSM file"))
+    assert 'OPL error' in caplog.text
+
+
 def test_init_date_with_cookie(runner, capsys, tmp_path, httpserver):
     httpserver.expect_request('/state.txt').respond_with_data(dedent("""\
                 sequenceNumber=100

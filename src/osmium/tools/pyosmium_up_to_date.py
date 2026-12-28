@@ -259,7 +259,7 @@ def pyosmium_up_to_date(args: list[str]) -> int:
 
     try:
         start = compute_start_point(options)
-    except RuntimeError as e:
+    except (ArgumentTypeError, RuntimeError) as e:
         log.error(str(e))
         return 2
 

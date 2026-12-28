@@ -217,3 +217,23 @@ def test_change_id_too_old_for_replication_source(caplog, tmp_path, runner, repl
 
     assert 3 == runner(outfile)
     assert 'Cannot download state information for ID 98' in caplog.text
+
+
+def test_broken_input_file(test_data, runner, caplog):
+    outfile = test_data("not an OSM file")
+
+    assert 2 == runner(outfile)
+    assert 'OPL error' in caplog.text
+
+
+def test_server_differs_from_header(caplog, tmp_path, runner):
+    outfile = tmp_path / f"{uuid.uuid4()}.pbf"
+    h = osmium.io.Header()
+    h.set('osmosis_replication_base_url', 'https://example.com/other/')
+    h.set('osmosis_replication_sequence_number', '101')
+
+    with osmium.SimpleWriter(outfile, 4000, h) as w:
+        w.add_node({'id': 1})
+
+    assert 2 == runner(outfile)
+    assert "Source URL doesn't match replication headers" in caplog.text
